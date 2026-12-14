@@ -5,6 +5,11 @@ frontend/node_modules/
 # Build outputs
 backend/target/
 frontend/dist/
+# 本地 mvn 打包前手工 cp 进去的 dist 生成物（Docker 构建时会重新生成）
+# 注意：static/pokemon 是仓库跟踪的图片资源，不能整体忽略
+backend/src/main/resources/static/assets/
+backend/src/main/resources/static/index.html
+backend/src/main/resources/static/support/
 
 # IDE
 .idea/
@@ -23,11 +28,20 @@ Thumbs.db
 
 # Logs
 *.log
+*.out
+*.err
+
+# 本地排查用的临时脚本 / 抓包响应（一次性产物，勿入库）
+backend/*.py
+backend/*.json
+backend/*.html
+backend/*.png
 
 # Environment
 .env
 .env.local
-Script files
+
+# Script files
 *.ps1
 *.bat
 *.cmd
